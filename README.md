@@ -1,6 +1,6 @@
 # phi
 
-面向 Phigros 的 libxposed (API 102) 原生功能增强模块，使用 IL2CPP 运行时元数据绑定游戏方法与字段。当前实测版本为 Phigros 4.0.1.2（versionCode 160，arm64-v8a）。
+面向 Phigros 的 libxposed (API 102) 原生功能增强模块，使用 IL2CPP 运行时元数据绑定游戏方法与字段。当前实测版本为 Phigros 4.2.0（versionCode 163，arm64-v8a），同时兼容 4.0.1.2（versionCode 160）。
 
 - **源代码**：[MeiYongAI/phi](https://github.com/MeiYongAI/phi)
 - **作用域**：com.PigeonGames.Phigros
@@ -18,7 +18,12 @@
 - **操作系统**：Android 8.0 (API 26) 及以上架构
 - **设备架构**：仅支持 `arm64-v8a`
 - **框架支持**：LSPosed / 同时支持 libxposed API 102 与 LSPosed Native Hook API 的框架环境
-- **当前实测游戏**：Phigros 4.0.1.2（versionCode 160）
+- **当前实测游戏**：Phigros 4.2.0（versionCode 163）；亦兼容 4.0.1.2（versionCode 160）
+
+## v2.0.1
+
+- 移除清单中未使用的 `XposedProvider` 声明及多余的 `libxposed-service`（`compileOnly`）依赖，修复打开设置页或系统访问该 Provider 时抛出 `ClassNotFoundException` 导致“phi 屡次停止运行”的问题。
+- 核对并实测兼容 Phigros 4.2.0（versionCode 163，arm64-v8a）。
 
 ## v2.0.0
 
@@ -34,7 +39,7 @@
 
 ## 安装与使用
 
-1. 在 Android 设备上安装编译完成的 `app-release.apk`。
+1. 在 Android 设备上安装模块 APK（覆盖升级后请重启一次手机，避免 LSPosed 缓存旧 APK 路径）。
 2. 在 LSPosed 管理器中启用 **phi** 模块，并勾选作用域 **Phigros**。
 3. 强行停止并重新启动 Phigros。
 4. 点击游戏界面左侧的 $\varphi$ 悬浮球唤起控制面板，按需切换所需功能。
